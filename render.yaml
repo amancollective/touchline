@@ -1,0 +1,27 @@
+# Lets "Deploy to Render" set up Touchline in a few clicks. Your plan and runs are kept
+# on a disk, which needs one of Render's paid plans.
+services:
+  - type: web
+    name: touchline
+    runtime: node
+    plan: starter
+    buildCommand: echo "Nothing to build"
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    disk:
+      name: touchline-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: TOUCHLINE_PASSWORD
+        generateValue: true
+      - key: TOUCHLINE_SECRET
+        generateValue: true
+      - key: TOUCHLINE_DATA_DIR
+        value: /var/data
+      - key: TOUCHLINE_TRUST_PROXY
+        value: "1"
+      - key: TOUCHLINE_AI_KEY
+        sync: false

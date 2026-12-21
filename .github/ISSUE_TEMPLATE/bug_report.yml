@@ -1,0 +1,35 @@
+name: Something's broken
+description: Touchline isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Setting a goal
+        - The plan
+        - Logging a run
+        - Adjustments
+        - GPX files
+        - The coach
+        - Running it on a server
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say your goal, the days you run and what the plan did. A GPX file that reads wrongly helps too (remove the start and end if they show your home). Never paste your API key. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Render, Docker, my own Mac
